@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Quality Dashboard{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+  .kpi-card {
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    color: #222;
+    border-left: 6px solid #999;
+    background: #f8f9fa;
+    min-height: 110px;
+  }
+  .kpi-card.GREEN  { border-left-color: #2ecc71; background: #eafaf1; }
+  .kpi-card.YELLOW { border-left-color: #f39c12; background: #fef5e7; }
+  .kpi-card.RED    { border-left-color: #e74c3c; background: #fdecea; }
+  .kpi-name   { font-size: 12px; font-weight: 600; color: #555; line-height: 1.3; min-height: 32px; }
+  .kpi-value  { font-size: 24px; font-weight: bold; margin: 6px 0; }
+  .kpi-status { font-size: 11px; font-weight: 600; }
+  .chart-block { margin-top: 24px; margin-bottom: 24px; }
+  .drill-wrapper { max-height: 480px; overflow: auto; }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+  <h1>Quality Metric Dashboard</h1>
+  <p class="lead">CMO / Quality Department - Theme B - Live data from MIMIC-III + synthetic claims</p>
+</div>
+
+<div class="row">
+  {% for k in kpi_rows %}
+  <div class="col-md-3 col-sm-6">
+    <div class="kpi-card {{ k.threshold_status }}">
+      <div class="kpi-name">{{ k.kpi_name }}</div>
+      <div class="kpi-value">
+        {% if k.kpi_id == 7 %}
+          {{ '%.0f'|format(k.kpi_value) }}
+        {% else %}
+          {{ '%.2f'|format(k.kpi_value) }}%
+        {% endif %}
+      </div>
+      <div class="kpi-status">Status: {{ k.threshold_status }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row chart-block">
+  <div class="col-md-12">
+    <h3>Yearly Readmissions</h3>
+    <p>Female 7-day vs ICU 48-hour readmissions, side by side per year.</p>
+    <div id='chartA' class='chart'></div>
+  </div>
+</div>
+
+<div class="row chart-block">
+  <div class="col-md-12">
+    <h3>Neonatal Mortality by Ethnicity</h3>
+    <p>KPI 3 stratified across recorded ethnicity groups in MIMIC.  Horizontal
+       layout so the long ethnicity labels stay readable.</p>
+    <div id='chartB' class='chart'></div>
+  </div>
+</div>
+
+<div class="row chart-block">
+  <div class="col-md-12">
+    <h3>Knee / Hip Replacement Volume</h3>
+    <p>Distinct admissions per ICD-9 procedure code 8151-8155.  Hip codes are
+       8151 / 8152 / 8153, knee codes are 8154 / 8155.</p>
+    <div id='chartC' class='chart'></div>
+  </div>
+</div>
+
+<div class="row chart-block">
+  <div class="col-md-12">
+    <h3>Quadrant Analysis: Strategic Priority</h3>
+    <p>
+      Each KPI is plotted on two axes - performance against its benchmark
+      (X) and strategic importance to the CMO (Y).  The four quadrants tell
+      the CMO where to focus next:
+      <strong>Top-left</strong> = invest immediately,
+      <strong>Top-right</strong> = maintain,
+      <strong>Bottom-left</strong> = monitor,
+      <strong>Bottom-right</strong> = hold steady.
+    </p>
+    <div id='chartQ' class='chart'></div>
+  </div>
+</div>
+
+<div class="row chart-block">
+  <div class="col-md-12">
+    <h3>Patient Drilldown</h3>
+    <p>Top 50 patients ranked by total admissions.  Highlights frequent flyers
+       a CMO would refer to case management.</p>
+    <div class="drill-wrapper">
+      {{ drill_html }}
+    </div>
+  </div>
+</div>
+
+<script src='https://cdn.plot.ly/plotly-latest.min.js'></script>
+<script type='text/javascript'>
+  var graphsA = {{ graphJSON_a | safe }};
+  Plotly.plot('chartA', graphsA, {});
+
+  var graphsB = {{ graphJSON_b | safe }};
+  Plotly.plot('chartB', graphsB, {});
+
+  var graphsC = {{ graphJSON_c | safe }};
+  Plotly.plot('chartC', graphsC, {});
+
+  var graphsQ = {{ graphJSON_q | safe }};
+  Plotly.plot('chartQ', graphsQ, {});
+</script>
+
+{% endblock %}

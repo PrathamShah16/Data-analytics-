@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}DBQuery - SQL Outputs{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+  pre.sql {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #333;
+    overflow-x: auto;
+  }
+  .query-block {
+    margin-top: 24px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #eee;
+  }
+  .query-desc { color: #666; font-style: italic; margin-bottom: 8px; }
+  .query-error { color: #c0392b; font-family: monospace; }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+  <h1>Database Queries</h1>
+  <p class="lead">Live SQL queries against the project schema and the Hofstra MIMIC-III database.</p>
+</div>
+
+<p>
+  Each section below shows the SQL query, a short description of what it
+  computes, and the live result rendered straight from the database.  The
+  queries cover all seven KPIs plus supporting demographic and structural
+  views.
+</p>
+
+{% for q in queries %}
+<div class="query-block">
+  <h3>{{ q.title }}</h3>
+  <p class="query-desc">{{ q.desc }}</p>
+  <pre class="sql">{{ q.sql }}</pre>
+
+  {% if q.error %}
+    <p class="query-error">Error: {{ q.error }}</p>
+  {% else %}
+    <div style="overflow-x:auto;">
+      {{ q.html }}
+    </div>
+  {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}

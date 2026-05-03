@@ -1,0 +1,12 @@
+2026-04-20 20:11:59,995 [INFO] ETL pipeline started.
+2026-04-20 20:11:59,995 [INFO] Connecting to MySQL at vpn.cs.hofstra.edu:3306 / student_pratham_sowjanya_hiren_project_db
+2026-04-20 20:12:10,027 [CRITICAL] ETL pipeline failed with database error: 2003 (HY000): Can't connect to MySQL server on 'vpn.cs.hofstra.edu:3306' (60)
+2026-04-20 20:16:53,776 [INFO] ETL pipeline started.
+2026-04-20 20:16:53,776 [INFO] Connecting to MySQL at 10.22.12.71:3306 / student_pratham_sowjanya_hiren_project_db
+2026-04-20 20:16:54,070 [INFO] Connection established successfully.
+2026-04-20 20:16:54,089 [INFO] Calling stored procedure: refresh_all_kpis()
+2026-04-20 20:16:54,795 [INFO] Procedure result: refresh_all_kpis completed successfully | 2026-04-20 20:16:54
+2026-04-20 20:16:54,814 [INFO] Transaction committed.
+2026-04-20 20:16:54,851 [INFO] Fetched 5 KPI rows from dashboard_kpi_summary.
+2026-04-20 20:16:54,961 [INFO] ETL pipeline finished successfully.
+2026-04-20 20:16:55,053 [INFO] Database connection closed.

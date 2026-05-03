@@ -1,0 +1,38 @@
+# =============================================================================
+# File:     requirements.txt
+# Purpose:  Python dependencies for HIT 215 Quality Metric Dashboard
+# Authors:  Pratham Shah, Sowjanya, Hiren
+# Date:     2026-04-20
+# Course:   HIT 215 – Advanced Analytics, Spring 2026
+# Database: student_pratham_sowjanya_hiren_project_db
+# Install:  conda install -y scipy numpy matplotlib seaborn pandas
+#           pip install -r requirements.txt
+# Note:     scipy/numpy/matplotlib/seaborn are best installed via conda on
+#           Python 3.13 (Anaconda) to get pre-built binaries.
+# =============================================================================
+
+# Web framework
+flask>=3.0.3
+flask-cors>=4.0.1
+
+# Dashboard / visualization
+dash>=2.17.1
+dash-bootstrap-components>=1.6.0
+plotly>=5.22.0
+
+# MySQL connector (pure Python — no C extension required)
+mysql-connector-python>=8.4.0
+
+# Data manipulation
+pandas>=2.2.2
+numpy>=1.26.4
+
+# Statistical analysis (EDA notebook)
+scipy>=1.13.0
+
+# Charting for EDA notebook
+matplotlib>=3.9.0
+seaborn>=0.13.2
+
+# HTTP client (used by dashboard.py to call Flask API)
+requests>=2.32.3

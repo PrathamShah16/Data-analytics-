@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Quality Metric Dashboard - HIT 215{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+  <h1>Quality Metric Dashboard</h1>
+  <p class="lead">HIT 215 - Advanced Analytics, Spring 2026 | Theme B: Hospital-Wide Quality Performance</p>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+
+    <h2>Project Overview</h2>
+    <p>
+      This is a full-stack analytics application built on the MIMIC-III demo
+      clinical database hosted on the Hofstra MySQL server, plus a synthetic
+      SynPUF-style claims table for the revenue-cycle KPIs.  It computes
+      seven hospital-quality KPIs end-to-end: raw patient, admission,
+      diagnosis, procedure, and claims data is transformed by SQL,
+      persisted into a project schema, exposed through a Flask backend, and
+      rendered as interactive charts and tables on this site.
+    </p>
+    <p>
+      The project covers every stage of the analytics pipeline: schema and
+      index design, a stored procedure that wraps all KPI computations in
+      one atomic transaction, an ETL script that refreshes the data, an
+      exploratory analysis notebook with statistical tests, a Flask
+      application that serves the live data, and a four-page UI that
+      matches the framework provided by the course.
+    </p>
+
+    <h2>Seven KPIs Tracked</h2>
+    <ol>
+      <li>
+        <strong>Female 7-Day Readmission Rate</strong>
+        - Source: CMS HRRP. Threshold: GREEN &lt; 15%, YELLOW 15-20%, RED &gt; 20%.
+      </li>
+      <li>
+        <strong>ICU 48-Hour Readmission Rate</strong>
+        - Source: SCCM. Threshold: GREEN &lt; 5%, YELLOW 5-8%, RED &gt; 8%.
+      </li>
+      <li>
+        <strong>Neonatal Mortality Rate (stratified by ethnicity)</strong>
+        - Source: CDC. Threshold: GREEN &le; 0.5%, YELLOW 0.5-1%, RED &gt; 1%.
+      </li>
+      <li>
+        <strong>Mortality Rate, Patients Age &ge; 60 with Comorbidities</strong>
+        - Source: AHRQ HCUP. Threshold: GREEN &le; 10%, YELLOW 10-15%, RED &gt; 15%.
+      </li>
+      <li>
+        <strong>Claims Denial Rate (CONCEPTUAL)</strong>
+        - Source: HFMA industry benchmark. Threshold: GREEN &lt; 5%, YELLOW 5-10%, RED &gt; 10%.
+        <br>
+        <em>Note: SynPUF was not loadable on the Hofstra server (no ALTER privilege).
+        We modelled the schema and seeded a synthetic claims table; the SQL is
+        production-shaped and would run unchanged against real SynPUF.</em>
+      </li>
+      <li>
+        <strong>Claims Leakage Rate (CONCEPTUAL)</strong>
+        - Source: revenue cycle industry benchmarks. Threshold: GREEN &lt; 2%, YELLOW 2-5%, RED &gt; 5%.
+        <br>
+        <em>Note: same synthetic claims table as KPI 5.</em>
+      </li>
+      <li>
+        <strong>Knee / Hip Replacement Volume</strong>
+        - Source: AHRQ high-volume surgical center definition. Threshold: GREEN &ge; 50, YELLOW 25-49, RED &lt; 25.
+        <br>
+        <em>Computed from MIMIC procedures_icd table (ICD-9 codes 8151-8155).</em>
+      </li>
+    </ol>
+
+    <h2>Architecture</h2>
+    <p>
+      The data flows from the Hofstra MIMIC-III schema and our local
+      synthetic claims table through a stored procedure that computes all
+      seven KPIs inside a single transaction, into a master summary table
+      read by this Flask application. Charts are rendered with Plotly.
+    </p>
+    <pre>MySQL (hu_mimiciii_db + claims) -&gt; refresh_all_kpis() -&gt; dashboard_kpi_summary -&gt; Flask -&gt; Plotly</pre>
+
+    <h2>Navigate</h2>
+    <ul>
+      <li><a href="/db/">DBQuery</a> - Live SQL output covering all seven KPIs and supporting queries.</li>
+      <li><a href="/chart/">Chart</a> - Three standalone analytical charts.</li>
+      <li><a href="/dashboard/">Dashboard</a> - Full quality dashboard with KPI cards, four charts (including a 2x2 quadrant analysis), and patient drilldown.</li>
+    </ul>
+
+  </div>
+
+  <div class="col-md-4">
+    <div class="well">
+      <h3>Team</h3>
+      <p>Pratham Shah<br>Sowjanya<br>Hiren</p>
+
+      <h3>Course</h3>
+      <p>HIT 215 - Advanced Analytics<br>Spring 2026<br>Dr. Steven C. Lindo</p>
+
+      <h3>Data Sources</h3>
+      <p>
+        MIMIC-III Clinical Database (Demo subset)<br>
+        Beth Israel Deaconess Medical Center
+      </p>
+      <p>
+        Synthetic SynPUF-style claims<br>
+        (local schema, clearly labelled CONCEPTUAL)
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

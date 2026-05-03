@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Charts - Quality Analytics{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+  <h1>Analytical Charts</h1>
+  <p class="lead">Three standalone charts that support our KPI design.</p>
+</div>
+
+<h2>1. Neonatal Mortality Rate by Ethnicity</h2>
+<p>
+  This chart powers KPI 3.  It restricts to admissions where
+  <code>admission_type = 'NEWBORN'</code> and groups by recorded ethnicity to
+  surface any disparity in newborn outcomes that the headline rate would hide.
+</p>
+<div id='chart1' class='chart'></div>
+
+<hr>
+
+<h2>2. Patient Age Distribution</h2>
+<p>
+  Distribution of patient age at first admission, computed via
+  <code>TIMESTAMPDIFF(YEAR, p.dob, MIN(a.admittime))</code> and capped at 91
+  for patients de-identified by MIMIC's date-shift protocol.  Supports the
+  age &ge; 60 stratification used in KPI 4.
+</p>
+<div id='chart2' class='chart'></div>
+
+<hr>
+
+<h2>3. Knee / Hip Replacement Volume by ICD-9 Procedure</h2>
+<p>
+  KPI 7 broken out by procedure code.  Codes 8151-8153 are hip replacements,
+  8154-8155 are knee replacements.  Volume per code shows where the program
+  is concentrated.
+</p>
+<div id='chart3' class='chart'></div>
+
+<script src='https://cdn.plot.ly/plotly-latest.min.js'></script>
+<script type='text/javascript'>
+  var graphs1 = {{ graphJSON1 | safe }};
+  Plotly.plot('chart1', graphs1, {});
+
+  var graphs2 = {{ graphJSON2 | safe }};
+  Plotly.plot('chart2', graphs2, {});
+
+  var graphs3 = {{ graphJSON3 | safe }};
+  Plotly.plot('chart3', graphs3, {});
+</script>
+{% endblock %}
